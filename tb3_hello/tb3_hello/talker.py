@@ -4,6 +4,8 @@ from std_msgs.msg import String
 
 
 class Talker(Node):
+    """Publish a counting hello message on /chatter every 0.5 s."""
+
     def __init__(self):
         super().__init__('talker')                                 # node name
         self.pub = self.create_publisher(
