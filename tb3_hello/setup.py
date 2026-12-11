@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             'talker = tb3_hello.talker:main',
             'listener = tb3_hello.listener:main',
+            'obstacle_stop = tb3_hello.obstacle_stop:main',
         ],
     },
 )

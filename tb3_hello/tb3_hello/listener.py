@@ -8,8 +8,8 @@ class Listener(Node):
         super().__init__('listener')
         self.sub = self.create_subscription(String, 'chatter', self.on_msg, 10)
 
-    def on_msg(self, msg):                       # wird bei jeder Nachricht aufgerufen
-        self.get_logger().info(f'Empfangen: {msg.data}')
+    def on_msg(self, msg):                       # called for every incoming message
+        self.get_logger().info(f'Received: {msg.data}')
 
 
 def main():
