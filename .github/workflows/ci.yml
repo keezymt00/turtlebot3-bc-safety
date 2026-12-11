@@ -1,0 +1,23 @@
+# Build, lint and test all ROS 2 packages on every push to main and every pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-24.04  # same Ubuntu version as ROS 2 Jazzy targets
+    steps:
+      # Install ROS 2 Jazzy and the build tools (colcon, rosdep) on the runner.
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+
+      # Check out this repo, install dependencies with rosdep,
+      # then run colcon build and colcon test (incl. flake8 / pep257 tests).
+      - uses: ros-tooling/action-ros-ci@v0.4
+        with:
+          package-name: tb3_hello tb3_safety_filter tb3_bringup
+          target-ros2-distro: jazzy
