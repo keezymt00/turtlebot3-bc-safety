@@ -1,0 +1,5 @@
+# Parameters for the safety_filter node.
+safety_filter:
+  ros__parameters:
+    stop_distance: 0.4     # m, forward motion is blocked below this distance
+    front_angle_deg: 20.0  # +- degrees around the front that are checked
