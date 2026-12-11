@@ -22,3 +22,13 @@ Each entry: date, decision, alternatives considered, reason.
 - **Reason:** `twist_mux` selects between several sources by priority but does not
   filter commands. For a single filter, remapping is simpler, needs no extra
   dependency, and works without changing the source nodes.
+
+## 2026-12-11: Separate bringup package for launch files
+
+- **Decision:** Launch files live in their own package `tb3_bringup`, which starts
+  the Gazebo world (by including the official `turtlebot3_gazebo` launch file)
+  and the safety filter with its YAML parameters.
+- **Alternatives:** Put the launch file into `tb3_safety_filter`.
+- **Reason:** One package = one responsibility. The filter package stays reusable
+  without depending on Gazebo, and the bringup package is the single place that
+  wires the system together (common ROS 2 convention).
